@@ -20,9 +20,9 @@ public class AuthController {
     }
 
     @PostMapping("/signup/passanger")
-    public ResponseEntity<PassangerDto> signUp (@RequestBody PassangerSignupRequestDto request){
+    public ResponseEntity<String> signUp (@RequestBody PassangerSignupRequestDto request){
 
-    PassangerDto response= authService.signUpPassanger(request);
+    String  response= authService.signUpPassanger(request);
     return ResponseEntity.ok(response);
     }
 

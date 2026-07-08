@@ -15,13 +15,15 @@ public class AuthService {
 
     private final PassangerRepository passangerRepository;
     private  final PasswordEncoder passwordEncoder;
+    private  final  JwtService jwtService;
 
-    public AuthService(PassangerRepository passangerRepository, PasswordEncoder passwordEncoder) {
+    public AuthService(PassangerRepository passangerRepository, PasswordEncoder passwordEncoder, JwtService jwtService) {
         this.passangerRepository = passangerRepository;
         this.passwordEncoder = passwordEncoder;
+        this.jwtService = jwtService;
     }
 
-    public PassangerDto signUpPassanger(PassangerSignupRequestDto request){
+    public String signUpPassanger(PassangerSignupRequestDto request){
         Passanger passanger= Passanger.builder()
                 .email(request.getEmail())
                 .name(request.getName())
@@ -30,9 +32,14 @@ public class AuthService {
                 .build();
 
         passangerRepository.save(passanger);
+        String  token=  jwtService.createToken(passanger);
+        System.out.println(token);
+        token = token.replaceFirst("a", "b");
 
-        return PassangerDto.converter(passanger);
 
+        System.out.println( jwtService.parseClaims(token)); ;
+
+        return  token;
 
 
 
